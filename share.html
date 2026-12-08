@@ -53,7 +53,7 @@ async function share50Send() {
       contents: { type: 'bubble', size: 'mega',
         hero: { type: 'image', url: SHARE50_IMG, size: 'full', aspectRatio: SHARE50_RATIO, aspectMode: 'cover',
                 action: { type: 'uri', label: SHARE_T.hero, uri: SHARE_T.uri } },
-        footer: { type: 'box', layout: 'vertical', paddingAll: '12px', contents: [
+        footer: SHARE_CHEF ? undefined : { type: 'box', layout: 'vertical', paddingAll: '12px', contents: [
           { type: 'button', style: 'primary', color: SHARE_T.color, height: 'md',
             action: { type: 'uri', label: SHARE_T.btn, uri: SHARE_T.uri } }
         ] } }
