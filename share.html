@@ -19,13 +19,15 @@ const SHARE50_MODE = (function () {
 })();
 // 【2026/12/08】主廚社群版（?page=sharechef）：同一個分享畫面，換成主廚邀請卡＋報名連結
 const SHARE_CHEF = (function () { try { return /sharechef/.test(decodeURIComponent(location.href)); } catch (e) { return false; } })();
-const SHARE_ASSOC = (function () { try { return /card=assoc/.test(decodeURIComponent(location.href)); } catch (e) { return false; } })();
-const SHARE50_IMG = SHARE_CHEF ? (SHARE_ASSOC ? 'https://regine843005-debug.github.io/booking-page/fifty/assoc-share.jpg?v=1208' : 'https://regine843005-debug.github.io/booking-page/fifty/chef-share.jpg?v=1208') : 'https://yaoliching.github.io/idreamcusine_shop/plan50.jpg?v=1128';
+const SHARE_CARD = (function () { try { const m = decodeURIComponent(location.href).match(/card=(assoc|boss|friend)/); return m ? m[1] : ''; } catch (e) { return ''; } })();
+const SHARE_ASSOC = !!SHARE_CARD;
+const SHARE_CARDS = { assoc: ['餐飲業者專屬邀請', 'assoc-share.jpg?v=1209'], boss: ['企業老闆專屬邀請', 'boss-share.jpg?v=1209'], friend: ['好朋友專屬邀請・最後3席', 'friend-share.jpg?v=1209'] };
+const SHARE50_IMG = SHARE_CHEF ? 'https://regine843005-debug.github.io/booking-page/fifty/' + (SHARE_CARD ? SHARE_CARDS[SHARE_CARD][1] : 'chef-share.jpg?v=1208') : 'https://yaoliching.github.io/idreamcusine_shop/plan50.jpg?v=1128';
 const SHARE50_RATIO = SHARE_CHEF ? '819:1621' : '819:1456';
 const SHARE50_OA = 'https://line.me/R/oaMessage/%40413vjwfv/?%E6%88%91%E5%9C%A8';
 const SHARE_CHEF_URL = 'https://regine843005-debug.github.io/booking-page/#fifty';
 const SHARE_T = SHARE_CHEF
-  ? { title: SHARE_ASSOC ? '📣 分享「餐飲同業特別邀請函」' : '📣 分享「主廚朋友專屬邀請」', alt: SHARE_ASSOC ? '餐飲同業特別邀請函｜好食好事大集合・限量3席' : '主廚朋友專屬邀請｜好食好事大集合・限量3席', hero: '點我看優惠・報名', btn: '點我看優惠・報名', uri: SHARE_CHEF_URL, color: '#8b1424' }
+  ? { title: SHARE_CARD ? '📣 分享「' + SHARE_CARDS[SHARE_CARD][0] + '」' : '📣 分享「主廚朋友專屬邀請」', alt: SHARE_CARD ? SHARE_CARDS[SHARE_CARD][0] + '｜好食好事大集合' : '主廚朋友專屬邀請｜好食好事大集合・限量3席', hero: '點我看優惠・報名', btn: '點我看優惠・報名', uri: SHARE_CHEF_URL, color: '#8b1424' }
   : { title: '📣 分享「喵老師50大計畫」給朋友', alt: '喵老師50大計畫｜點圖解鎖', hero: '解鎖喵老師50大計畫', btn: '點看喵老師五十計畫', uri: SHARE50_OA, color: '#3b4a2f' };
 function showShare50() {
   if (document.getElementById('share50Overlay')) return;
@@ -252,7 +254,7 @@ const LIFF_ID = '2010286983-KluFiWkX';
 liff.init({ liffId: LIFF_ID }).then(() => {
   if (liff.isLoggedIn()) { try { sessionStorage.removeItem('s50_login_try'); } catch (e) {} return; }
   let tried = false; try { tried = !!sessionStorage.getItem('s50_login_try'); sessionStorage.setItem('s50_login_try', '1'); } catch (e) {}
-  if (!tried) { liff.login({ redirectUri: location.origin + location.pathname + '?page=' + (CLASSMATE50_MODE ? 'classmate50' : (INVITE50_MODE ? 'invite50' : (SHARE_CHEF ? 'sharechef' + (SHARE_ASSOC ? '&card=assoc' : '') : 'share50'))) }); return; }
+  if (!tried) { liff.login({ redirectUri: location.origin + location.pathname + '?page=' + (CLASSMATE50_MODE ? 'classmate50' : (INVITE50_MODE ? 'invite50' : (SHARE_CHEF ? 'sharechef' + (SHARE_CARD ? '&card=' + SHARE_CARD : '') : 'share50'))) }); return; }
   // 已經試過一次登入還是沒登入：停下來，不再來回跳
   const m = document.getElementById(INVITE50_MODE ? 'invite50Msg' : 'share50Msg');
   if (m) { m.style.color = '#c0392b'; m.textContent = '登入沒有完成，請在手機 LINE 聊天室裡點連結打開。'; }
