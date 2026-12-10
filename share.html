@@ -29,6 +29,22 @@ const SHARE_CHEF_URL = 'https://regine843005-debug.github.io/booking-page/#fifty
 const SHARE_T = SHARE_CHEF
   ? { title: SHARE_CARD ? '📣 分享「' + SHARE_CARDS[SHARE_CARD][0] + '」' : '📣 分享「主廚朋友專屬邀請」', alt: SHARE_CARD ? SHARE_CARDS[SHARE_CARD][0] + '｜好食好事大集合' : '主廚朋友專屬邀請｜好食好事大集合・限量3席', hero: '點我看優惠・報名', btn: '點我看優惠・報名', uri: SHARE_CHEF_URL, color: '#8b1424' }
   : { title: '📣 分享「喵老師50大計畫」給朋友', alt: '喵老師50大計畫｜點圖解鎖', hero: '解鎖喵老師50大計畫', btn: '點看喵老師五十計畫', uri: SHARE50_OA, color: '#3b4a2f' };
+// 【2026/12/10】卡片前面先傳一段文字（可在頁面上修改，存在這支手機）
+const CHEF_TXT = {
+  friend: '親愛的朋友：\n12/19（六）中午是我的50歲生日場「好食好事大集合」🎂\n這兩週為大家媒合了好多優質廠商，這次不只是慶生，還有得獎主廚料理、生日禮盒、抽獎跟滿滿乾貨！\n最後幾席，想留給最值得的你 ❤️\n點下面的邀請卡就能看優惠、直接報名👇\n—— 喵老師 姚力菁',
+  boss: '各位老闆好，我是好放心飲食行銷的喵老師 😊\n12/19（六）12:00–15:30 在台北信義 WAGA 辦「好食好事大集合」：品嚐得獎主廚料理，認識 AI 企業陪跑、BNI 等跨界夥伴，現場也有十幾個好食材、好工具品牌。\n歡迎帶夥伴一起來，3人同行第3人半價 🤝\n點下面的邀請卡看優惠、直接報名👇',
+  assoc: '各位餐飲夥伴好，我是喵老師 😊\n12/19（六）12:00–15:30 在台北信義 WAGA 辦「好食好事大集合」：品嚐三位得獎主廚＋秘密主廚的料理，現場媒合鼎蝸蝸、南霸天、廣紘國際、歐特有機等好食材、好工具。\n名額有限，點下面的邀請卡看優惠、直接報名👇',
+  chef: '主廚朋友們好，我是喵老師 😊\n12/19（六）中午在台北信義 WAGA 辦「好食好事大集合」，來嚐嚐得獎主廚的料理，也認識白玉蝸牛、澳洲和牛、雪藏豬等頂級好食材和好工具。\n限量3席，點下面的邀請卡看優惠、直接報名👇'
+};
+const CHEF_TXT_KEY = 'chef_pre_txt_' + (SHARE_CARD || 'chef') + '_v1';
+function chefTxtDefault() { return CHEF_TXT[SHARE_CARD || 'chef']; }
+function chefTxtGet() { try { const v = localStorage.getItem(CHEF_TXT_KEY); return v === null ? chefTxtDefault() : v; } catch (e) { return chefTxtDefault(); } }
+function chefTxtReset() { try { localStorage.removeItem(CHEF_TXT_KEY); } catch (e) {} const t = document.getElementById('chefTxt'); if (t) t.value = chefTxtDefault(); }
+function chefPrefix() {
+  if (!SHARE_CHEF) return [];
+  const t = document.getElementById('chefTxt'); const v = (t ? t.value : chefTxtGet()).trim();
+  return v ? [{ type: 'text', text: v.slice(0, 4900) }] : [];
+}
 function showShare50() {
   if (document.getElementById('share50Overlay')) return;
   const d = document.createElement('div');
@@ -37,11 +53,16 @@ function showShare50() {
   d.innerHTML = '<div style="max-width:480px;margin:0 auto;padding:10px 12px 96px;text-align:center">' +
     '<div style="font-size:17px;font-weight:700;margin:2px 0 4px;color:#3d2817">' + SHARE_T.title + '</div>' +
     '<div style="font-size:13px;line-height:1.5;margin-bottom:8px;color:#6b5a45">按下方綠色按鈕 → 選朋友或群組 → 傳送</div>' +
+    (SHARE_CHEF ? '<div style="text-align:left;margin:0 0 10px"><div style="font-size:13px;color:#6b5a45;margin-bottom:4px">① 先傳的文字（可直接修改，留空就只傳卡片）<a href="javascript:chefTxtReset()" style="float:right;color:#8b1424">恢復預設</a></div>' +
+      '<textarea id="chefTxt" rows="7" style="width:100%;box-sizing:border-box;border:1px solid #d9b26f;border-radius:10px;padding:10px;font-size:15px;line-height:1.6;background:#fffaf2;color:#3d2817;resize:vertical"></textarea>' +
+      '<div style="font-size:13px;color:#6b5a45;margin-top:8px">② 接著傳這張邀請卡（點卡片就到報名頁）</div></div>' : '') +
     '<img src="' + SHARE50_IMG + '&t=' + Date.now() + '" style="display:block;margin:0 auto;width:auto;max-width:100%;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.12)"></div>' +
     '<div style="position:fixed;left:0;right:0;bottom:0;background:rgba(251,246,236,.97);padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eadcc4">' +
     '<button type="button" id="share50Btn" onclick="share50Send()" style="display:block;width:100%;max-width:448px;margin:0 auto;border:none;border-radius:30px;padding:15px;font-size:18px;font-weight:700;color:#fff;background:#06c755">分享給 LINE 朋友</button>' +
     '<div id="share50Msg" style="text-align:center;font-size:14px;margin-top:8px;min-height:20px"></div></div>';
   document.body.appendChild(d);
+  const ta = document.getElementById('chefTxt');
+  if (ta) { ta.value = chefTxtGet(); ta.addEventListener('input', function () { try { localStorage.setItem(CHEF_TXT_KEY, ta.value); } catch (e) {} }); }
 }
 async function share50Send() {
   const btn = document.getElementById('share50Btn'), msg = document.getElementById('share50Msg');
@@ -51,7 +72,7 @@ async function share50Send() {
     await liff.ready;
     if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
     if (!liff.isApiAvailable('shareTargetPicker')) { say('請用手機在 LINE 裡打開這個連結再分享。', '#c0392b'); return; }
-    const res = await liff.shareTargetPicker([{
+    const res = await liff.shareTargetPicker(chefPrefix().concat([{
       type: 'flex', altText: SHARE_T.alt,
       contents: { type: 'bubble', size: 'mega',
         hero: { type: 'image', url: SHARE50_IMG, size: 'full', aspectRatio: SHARE50_RATIO, aspectMode: 'cover',
@@ -60,7 +81,7 @@ async function share50Send() {
           { type: 'button', style: 'primary', color: SHARE_T.color, height: 'md',
             action: { type: 'uri', label: SHARE_T.btn, uri: SHARE_T.uri } }
         ] } }
-    }]);
+    }]));
     say(res ? '✅ 已傳送！可以再分享給其他朋友。' : '已取消，沒有傳送。', res ? '#2e7d32' : '');
   } catch (e) { say('傳送失敗：' + (e.message || e), '#c0392b'); }
   btn.disabled = false;
