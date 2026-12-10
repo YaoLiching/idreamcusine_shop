@@ -31,12 +31,12 @@ const SHARE_T = SHARE_CHEF
   : { title: '📣 分享「喵老師50大計畫」給朋友', alt: '喵老師50大計畫｜點圖解鎖', hero: '解鎖喵老師50大計畫', btn: '點看喵老師五十計畫', uri: SHARE50_OA, color: '#3b4a2f' };
 // 【2026/12/10】卡片前面先傳一段文字（可在頁面上修改，存在這支手機）
 const CHEF_TXT = {
-  friend: '親愛的朋友，好久不見！我是力菁（喵老師）😊\n今年 50 歲，我把慶生會做成了 Fine Dining 🍷\n\n📅 12/19（六）中午\n🍽️ 有吃｜得獎主廚＋秘密主廚，美食大聚集\n🎶 有玩｜原民風格音樂嘉年華\n🎁 有拿｜一個人就能帶回市值 2000 元以上的禮物\n🤝 有收穫｜資源串接持續增加中⋯\n\n最後幾席，留給最值得的你 ❤️\n不能來也歡迎抖內送我生日祝福 🙏\n點下面的邀請卡報名👇（12/16 截止）',
+  friend: '親愛的朋友，你好嗎？我是力菁（喵老師）😊\n今年 50 歲，除了把慶生會做成 Fine Dining 🍷\n更誇張的有：\n🍽️ 有吃｜得獎主廚＋秘密主廚，美食大聚集\n🎶 有玩｜原民風格音樂．美酒嘉年華\n🎁 有拿｜一個人就能帶回市值 2000 元以上的禮物\n🤝 有收穫｜高手專家名單持續增加中⋯\n\n📅 12/19（六）中午\n最後幾席，留給最值得的你 ❤️\n不能來的好友，歡迎「抖內」紅包給予生日祝福 🙏\n請務必點開邀請卡👇 不要急著拒絕我 😊',
   boss: '各位老闆好，我是好放心飲食行銷的喵老師 😊\n誠摯邀請您來一場不一樣的商務餐敘 🍷\n\n📅 12/19（六）中午\n🍽️ 有吃｜得獎主廚＋秘密主廚的 Fine Dining\n🤝 有交流｜一次認識品牌主與跨界顧問\n💡 有收穫｜資源串接持續增加中⋯\n🎁 有拿｜每人帶回市值 2000 元以上的禮物\n\n歡迎帶夥伴一起來，也歡迎贊助曝光 🙏\n點下面的邀請卡報名👇（12/16 截止）',
   assoc: '各位餐飲夥伴好，我是喵老師 😊\n這是一場專為餐飲人辦的餐會 🍽️\n\n📅 12/19（六）中午\n👨‍🍳 有吃｜得獎主廚＋秘密主廚，現場看手藝\n🥩 有挖寶｜頂級食材、好工具，直接跟廠商聊\n🤝 有合作｜找到下一個合作夥伴\n🎁 有拿｜每人帶回市值 2000 元以上的禮物\n\n名額有限，點下面的邀請卡報名👇（12/16 截止）',
   chef: '主廚朋友們好，我是喵老師 😊\n來吃同行的菜、挖好食材 🔪\n\n📅 12/19（六）中午\n👨‍🍳 有吃｜三位永續料理得獎主廚＋秘密主廚\n🥩 有挖寶｜頂級食材現場直接談\n🛠️ 有試用｜刀具、萬用機、頂級餐具親手摸\n🎁 有拿｜每人帶回市值 2000 元以上的禮物\n\n限量3席，點下面的邀請卡報名👇（12/16 截止）'
 };
-const CHEF_TXT_KEY = 'chef_pre_txt_' + (SHARE_CARD || 'chef') + '_v4';
+const CHEF_TXT_KEY = 'chef_pre_txt_' + (SHARE_CARD || 'chef') + '_v5';
 function chefTxtDefault() { return CHEF_TXT[SHARE_CARD || 'chef']; }
 function chefTxtGet() { try { const v = localStorage.getItem(CHEF_TXT_KEY); return v === null ? chefTxtDefault() : v; } catch (e) { return chefTxtDefault(); } }
 function chefTxtReset() { try { localStorage.removeItem(CHEF_TXT_KEY); } catch (e) {} const t = document.getElementById('chefTxt'); if (t) t.value = chefTxtDefault(); }
