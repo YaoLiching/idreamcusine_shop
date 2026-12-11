@@ -21,7 +21,7 @@ const SHARE50_MODE = (function () {
 const SHARE_CHEF = (function () { try { return /sharechef/.test(decodeURIComponent(location.href)); } catch (e) { return false; } })();
 const SHARE_CARD = (function () { try { const m = decodeURIComponent(location.href).match(/card=(assoc|boss|friend|vendor)/); return m ? m[1] : ''; } catch (e) { return ''; } })();
 const SHARE_ASSOC = !!SHARE_CARD;
-const SHARE_CARDS = { assoc: ['餐飲業者專屬邀請', 'assoc-share-v5.jpg?v=1210'], boss: ['企業老闆專屬邀請', 'boss-share-v5.jpg?v=1210'], friend: ['好朋友專屬邀請・即將額滿', 'friend-share-v5.jpg?v=1210'], vendor: ['協力夥伴邀請・VIP席位', 'friend-share-v5.jpg?v=1210'] };
+const SHARE_CARDS = { assoc: ['餐飲業者專屬邀請', 'assoc-share-v5.jpg?v=1210'], boss: ['企業老闆專屬邀請', 'boss-share-v5.jpg?v=1210'], friend: ['好朋友專屬邀請・即將額滿', 'friend-share-v5.jpg?v=1210'], vendor: ['協力夥伴邀請・VIP席位', 'vendor-share-v5.jpg?v=1212'] };
 const SHARE50_IMG = SHARE_CHEF ? 'https://regine843005-debug.github.io/booking-page/fifty/' + (SHARE_CARD ? SHARE_CARDS[SHARE_CARD][1] : 'chef-share-v5.jpg?v=1210') : 'https://yaoliching.github.io/idreamcusine_shop/plan50.jpg?v=1128';
 const SHARE50_RATIO = SHARE_CHEF ? ((SHARE_CARD === 'friend' || SHARE_CARD === 'vendor') ? '819:1772' : '819:1625') : '819:1456';
 const SHARE50_OA = 'https://line.me/R/oaMessage/%40413vjwfv/?%E6%88%91%E5%9C%A8';
