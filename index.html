@@ -1797,6 +1797,7 @@ window.addEventListener('load', async () => {
       member.lineId = profile.userId;
       member.displayName = profile.displayName;
       launchApp();
+      refreshMemberFromServer(profile.userId);
     } else {
       // 先查 Google Sheet 有沒有這個 LINE ID
       fetch(APPS_SCRIPT_URL, {
@@ -1836,6 +1837,33 @@ window.addEventListener('load', async () => {
     }
   }
 });
+
+// 【2026/12】每次打開購物車都向後台核對會員資料：後台改了姓名／電話／Email，手機上會自動換成新的
+function fixPhone(p) {
+  let s = String(p || '').replace(/\D/g, '');
+  if (s.length === 9 && s.charAt(0) === '9') s = '0' + s;
+  return s;
+}
+function refreshMemberFromServer(lineId) {
+  if (!lineId) return;
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ action: 'checkMember', lineId: lineId })
+  })
+  .then(r => r.json())
+  .then(d => {
+    if (!d || !d.exists || !member) return;
+    const upd = { name: String(d.name || '').trim(), phone: fixPhone(d.phone), email: String(d.email || '').trim() };
+    let changed = false;
+    Object.keys(upd).forEach(k => { if (upd[k] && upd[k] !== member[k]) { member[k] = upd[k]; changed = true; } });
+    if (changed) {
+      try { localStorage.setItem('idream_member', JSON.stringify(member)); } catch (e) {}
+      try { fillSelf(); } catch (e) {}
+    }
+  })
+  .catch(() => {});
+}
 
 function showRegister(p) {
   document.getElementById('screen-loading').classList.remove('active');
