@@ -1838,6 +1838,37 @@ window.addEventListener('load', async () => {
   }
 });
 
+// 【2026/12】手機號碼防呆：會員註冊、訂購人電話、推薦人申請的手機欄，一律以 09 開頭，客人只要接著打後面 8 碼
+const PHONE09_IDS = ['reg-phone', 'r-phone', 'ref-phone'];
+function phone09Fix(el) {
+  let d = String(el.value || '').replace(/\D/g, '');
+  if (d.indexOf('09') !== 0) {
+    if (d.length >= 10 && d.charAt(0) === '0') d = '09' + d.slice(2);
+    else d = '09' + d.replace(/^0?9?/, '');
+  }
+  d = d.slice(0, 10);
+  if (el.value !== d) {
+    el.value = d;
+    try { el.setSelectionRange(d.length, d.length); } catch (e) {}
+  }
+}
+document.addEventListener('focusin', function (e) {
+  const el = e.target;
+  if (!el || PHONE09_IDS.indexOf(el.id) < 0) return;
+  el.setAttribute('maxlength', '10');
+  el.setAttribute('inputmode', 'numeric');
+  if (!el.placeholder) el.placeholder = '09XXXXXXXX';
+  phone09Fix(el);
+});
+document.addEventListener('input', function (e) {
+  const el = e.target;
+  if (el && PHONE09_IDS.indexOf(el.id) >= 0) phone09Fix(el);
+}, true);
+document.addEventListener('focusout', function (e) {
+  const el = e.target;
+  if (el && PHONE09_IDS.indexOf(el.id) >= 0 && el.value === '09') el.value = '';
+});
+
 // 【2026/12】每次打開購物車都向後台核對會員資料：後台改了姓名／電話／Email，手機上會自動換成新的
 function fixPhone(p) {
   let s = String(p || '').replace(/\D/g, '');
