@@ -1233,7 +1233,7 @@ body {
       </div>
       <div class="gift-card">
         <div class="gift-card-label">2. 滿 $1,200，加送惜食日式濃咖哩醬或法式吐司一份（隨機出貨）</div>
-        <span class="gift-limit" id="gift-quota-status">限量 100 份，至 1/15 止</span>
+        <span class="gift-limit" id="gift-quota-status">限量 50 份，至 1/15 止</span>
       </div>
       <div class="gift-card">
         <div class="gift-card-label">3. 自取滿 $720，加送保冷袋</div>
@@ -2086,10 +2086,10 @@ const CAMPAIGN_GIFT_MIN = 1200;
 const CAMPAIGN_GIFT_NAME = '贈品｜金華火腿老母雞湯 300cc';
 const CAMPAIGN_SUB_GIFT_NAME = '贈品｜等值商品（雞湯贈送完畢）';
 // 【2026/12 新年】小七滿 $720 免運：限量 25 單，額滿即停（不設結束日）
-// 滿 $1,200 送咖哩或法式吐司（隨機）：限量 100 份，至 2027/1/15 23:59
+// 滿 $1,200 送咖哩或法式吐司（隨機）：限量 50 份，至 2027/1/15 23:59
 // 名額由後端 checkCampaignStatus 回傳 nyShip*/nyGift*；後端還沒更新時維持開啟。
 const NY_SHIP_CAP = 25;
-const NY_GIFT_CAP = 100;
+const NY_GIFT_CAP = 50;
 const NY_GIFT_END = new Date('2027-01-15T23:59:59+08:00');
 const NY_GIFT_NAME = '贈品｜惜食日式濃咖哩醬或法式吐司（隨機出貨）';
 let nyShipActive = true, nyShipRemaining = null, nyGiftActive = true, nyGiftRemaining = null;
