@@ -2093,8 +2093,11 @@ const NY_GIFT_CAP = 50;
 const NY_GIFT_END = new Date('2027-01-15T23:59:59+08:00');
 const NY_GIFT_NAME = '贈品｜惜食日式濃咖哩醬或法式吐司（隨機出貨）';
 let nyShipActive = true, nyShipRemaining = null, nyGiftActive = true, nyGiftRemaining = null;
-function nyShipOn() { return nyShipActive; }
-function nyGiftOn() { return nyGiftActive && Date.now() <= NY_GIFT_END.getTime(); }
+// ── 手動開關：額滿時把 true 改成 false 再上傳 ──
+const NY_SHIP_MANUAL_OPEN = true;   // 小七免運（限量 25 單）
+const NY_GIFT_MANUAL_OPEN = true;   // 滿 $1,200 贈咖哩或吐司（限量 50 份，1/15 後自動停止）
+function nyShipOn() { return NY_SHIP_MANUAL_OPEN && nyShipActive; }
+function nyGiftOn() { return NY_GIFT_MANUAL_OPEN && nyGiftActive && Date.now() <= NY_GIFT_END.getTime(); }
 const PICKUP_GIFT_NAME = '贈品｜保冷袋（自取滿 $720）';
 const CAMPAIGN_ADDONS = ['h110', 'h111', 'h112', 'h113', 'h114', 'h115', 'h117'];
 let campaignShipActive = true, campaignShipRemaining = null;
@@ -3035,7 +3038,7 @@ async function confirmOrder() {
         usedCampaignGift: usedCampaignGift,
         usedNyShip:       usedNyShip,
         usedNyGift:       usedNyGift,
-        usedPickupBag:    usedPickupBag,
+        usedPickupBag:    false, // 舊後台會擋 12/20 後的保冷袋；保冷袋改記在特殊需求【新年】欄
         referralCode:     referralCodeEligible() ? referral.code : '',
         pickupTime:       pickupTime,
       })
