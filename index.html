@@ -622,6 +622,11 @@ body {
   margin: 10px 0; font-weight: 700; color: var(--espresso); font-size: 13px;
 }
 /* ── 【2026 聖誕】薑餅人專區 ── */
+.lb-zone { position: relative; overflow: hidden; border-radius: 16px; margin-bottom: 12px; padding: 14px 16px; background: linear-gradient(150deg, #7a2e1d 0%, #a8432a 55%, #c8653a 100%); color: #fff8ec; box-shadow: 0 4px 16px rgba(122,46,29,0.3); border: 1.5px solid #e9c27a; }
+.lb-zone .lb-kicker { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; background: #ffe2b8; color: #7a2e1d; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+.lb-zone .lb-title { font-size: 19px; font-weight: 800; line-height: 1.35; }
+.lb-zone .lb-sub { font-size: 14px; margin-top: 6px; line-height: 1.6; color: #ffe9cc; }
+.lb-zone .lb-emoji { position: absolute; right: 12px; bottom: 6px; font-size: 34px; opacity: 0.9; }
 .gb-zone { position: relative; overflow: hidden; border-radius: 16px; margin-bottom: 12px; padding: 16px 14px 14px; background: linear-gradient(160deg, #123d2b 0%, #1b5a3e 60%, #23704c 100%); color: #fdf6e3; box-shadow: 0 4px 18px rgba(18,61,43,0.35); border: 1.5px solid #c9a55a; cursor: pointer; }
 .gb-zone::after { content: '❄ ✦ ❄'; position: absolute; top: 8px; right: 12px; font-size: 12px; color: rgba(255,255,255,0.35); letter-spacing: 4px; }
 .gb-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #e9cf8c; margin-bottom: 4px; }
@@ -786,6 +791,13 @@ body {
 
   <!-- 商品頁 -->
   <div id="tab-products" class="tab-content products-wrap">
+    <!-- 【2026/12】愛心蘿蔔糕送部落（影片上方，原薑餅人位置） -->
+    <div class="lb-zone">
+      <div class="lb-kicker">❤️ 即將展開</div>
+      <div class="lb-title">送愛心蘿蔔糕到部落</div>
+      <div class="lb-sub">歡迎預購姚家的港式蘿蔔糕</div>
+    </div>
+
     <div class="season-wrap">
       <div class="season-kicker">🧧 新年主推</div>
       <video class="season-vid" src="2.mp4#t=0.5" autoplay muted loop playsinline controls preload="metadata"></video>
